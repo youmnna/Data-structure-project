@@ -1,13 +1,14 @@
-#ifndef DRIVER_H
-#define DRIVER_H
+// =================== Driver البسيط ===================
+#ifndef DRIVER2_H
+#define DRIVER2_H
 
 #include <string>
 using namespace std;
 
-class Driver {
+class Driver2 {  // غيرنا الاسم عشان ما يحصلش conflict
 private:
-    int driverID;          // رقم السواق (مثلاً: 1, 2, 3)
-    string name;            // اسم السواق (مثلاً: "Ahmed")
+    int driverID;          // رقم السواق
+    string name;           // اسم السواق
     bool isAvailable;      // السواق فاضي ولا مشغول
     int currentTripID;     // رقم الرحلة الحالية (-1 لو فاضي)
     int breakStartTime;    // بداية الاستراحة
@@ -15,12 +16,12 @@ private:
     
 public:
     // Constructor
-    Driver(int id, string driverName);
+    Driver2(int id, string driverName);
     
     // Trip Management (إدارة الرحلات)
-    void assignTrip(int tripID, int currentTime); //يخصص رحلة رقم 1 للسواق
-    void completeTrip(int currentTime);  //ينهي الرحله 
-    bool checkAvailability(int currentTime); // يشيك لو السواق فاضي
+    void assignTrip(int tripID, int currentTime);
+    void completeTrip(int currentTime);  
+    bool checkAvailability(int currentTime);
     
     // Break Management (إدارة الاستراحات)
     void takeBreak(int startTime, int duration);
@@ -33,7 +34,9 @@ public:
     int getCurrentTripID();
     
     // Display
-   void print(int currentTime = -1);  // ← أضفنا parameter اختياري
+    void print(int currentTime = -1);
 };
 
 #endif
+
+// =================== Driver المتقدّم (وا
