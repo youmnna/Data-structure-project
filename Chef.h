@@ -1,3 +1,27 @@
+// =================== Chef البسيط ===================
+#ifndef CHEF2_H
+#define CHEF2_H
+#include <bits/stdc++.h>
+#include "Order.h"
+using namespace std;
+
+enum ChefType { Chef_NORMAL, Chef_VEGAN, Chef_VIP };
+
+class Chef2 {  // غيرنا الاسم عشان مفيش conflict
+public:
+    int id;
+    ChefType type;
+    int speed;
+    bool busy = false;
+    int remainingTime = 0;
+    Order* currentOrder = nullptr;
+
+    Chef2(int _id, ChefType _t, int _speed);
+};
+
+#endif
+
+// =================== Chef المتقدم (وارث من Staff) ===================
 #pragma once
 #include "Staff.h"
 #include <string>
@@ -7,9 +31,7 @@
 // بيورث من Staff ويضيف وظيفة طبخ الطلبات
 class Chef : public Staff {
 public:
-    // ═══════════════════════════════════════════════════════════
     // Constructor - إنشاء شيف جديد
-    // ═══════════════════════════════════════════════════════════
     // id_: معرّف الموظف (مثلاً "CH1", "CH2")
     // speed: سرعة الطبخ (عدد الأطباق في الـ timestep الواحد)
     // tasksBeforeBreak: عدد الطلبات اللي يطبخها قبل البريك
@@ -23,35 +45,14 @@ public:
         // كل الـ initialization اتعمل في Staff
     }
 
-    // ═══════════════════════════════════════════════════════════
-    // دوال الوظيفة الأساسية
-    // ═══════════════════════════════════════════════════════════
-    
     // بتحسب الوقت اللازم لطبخ طلب
-    // orderSize: عدد الأطباق في الطلب
-    // المعادلة: ceil(orderSize / speed)
     int calculateCookingTime(int orderSize) const {
-        // نستخدم ceil عشان نطلّع رقم صحيح للأعلى
-        // مثال: لو orderSize = 5 و speed = 20
-        // الوقت = ceil(5/20) = ceil(0.25) = 1 timestep
         return std::ceil(static_cast<double>(orderSize) / speed);
     }
     
     // بتبدأ عملية طبخ طلب
-    // currentTime: الوقت الحالي
-    // orderID: رقم الطلب اللي هيطبخه
-    // orderSize: حجم الطلب (عدد الأطباق)
     void startCooking(int currentTime, int orderID, int orderSize) {
-        // نحسب الوقت اللازم
         int duration = calculateCookingTime(orderSize);
-        
-        // نبدأ المهمة (من Staff)
         startTask(currentTime, duration);
-        
-        // ممكن نطبع للـ debugging:
-        // std::cout << "Chef " << id << " started cooking order " 
-        //           << orderID << " (size: " << orderSize << ")"
-        //           << " at time " << currentTime 
-        //           << " (will finish at " << getNextFreeTime() << ")" << std::endl;
     }
 };
