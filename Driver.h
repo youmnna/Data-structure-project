@@ -1,61 +1,42 @@
-#pragma once
-#include "Staff.h"
+// =================== Driver البسيط ===================
+#ifndef DRIVER2_H
+#define DRIVER2_H
+
 #include <string>
+using namespace std;
 
-// كلاس السائق (Driver)
-// بيورث من Staff ويضيف وظيفة قيادة الرحلات
-class Driver : public Staff {
+class Driver2 {  // غيرنا الاسم عشان ما يحصلش conflict
+private:
+    int driverID;          // رقم السواق
+    string name;           // اسم السواق
+    bool isAvailable;      // السواق فاضي ولا مشغول
+    int currentTripID;     // رقم الرحلة الحالية (-1 لو فاضي)
+    int breakStartTime;    // بداية الاستراحة
+    int breakEndTime;      // نهاية الاستراحة
+    
 public:
-    // ═══════════════════════════════════════════════════════════
-    // Constructor - إنشاء سائق جديد
-    // ═══════════════════════════════════════════════════════════
-    // id_: معرّف الموظف (مثلاً "DR1", "DR2")
-    // speed: سرعة القيادة (الوقت الثابت لكل رحلة، أو يتحسب حسب المسافة)
-    // tasksBeforeBreak: عدد الرحلات قبل البريك
-    // breakDur: مدة البريك
-    Driver(const std::string &id_, 
-           int speed, 
-           int tasksBeforeBreak, 
-           int breakDur)
-        : Staff(id_, speed, tasksBeforeBreak, breakDur)
-    {
-        // كل الـ initialization اتعمل في Staff
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    // دوال الوظيفة الأساسية
-    // ═══════════════════════════════════════════════════════════
+    // Constructor
+    Driver2(int id, string driverName);
     
-    // بتحسب الوقت اللازم لرحلة
-    // tripDuration: مدة الرحلة (ممكن تتحسب حسب المسافة)
-    // 
-    // ملحوظة: في الحالة البسيطة، ممكن نستخدم speed كـ fixed duration
-    // أو Person 5 يحسبها بناءً على المسافة
-    int calculateTripDuration(int tripDuration) const {
-        // في الحالة البسيطة: نستخدم الـ tripDuration اللي جاي
-        // أو ممكن نستخدم speed لو كل الرحلات نفس المدة
-        return tripDuration;
-    }
+    // Trip Management (إدارة الرحلات)
+    void assignTrip(int tripID, int currentTime);
+    void completeTrip(int currentTime);  
+    bool checkAvailability(int currentTime);
     
-    // بتبدأ رحلة جديدة
-    // currentTime: الوقت الحالي
-    // tripID: رقم الرحلة
-    // tripDuration: مدة الرحلة
-    void startTrip(int currentTime, int tripID, int tripDuration) {
-        // نحسب الوقت اللازم
-        int duration = calculateTripDuration(tripDuration);
-        
-        // نبدأ المهمة (من Staff)
-        startTask(currentTime, duration);
-        
-        // ممكن نطبع للـ debugging:
-        // std::cout << "Driver " << id << " started trip " 
-        //           << tripID << " at time " << currentTime 
-        //           << " (will finish at " << getNextFreeTime() << ")" << std::endl;
-    }
+    // Break Management (إدارة الاستراحات)
+    void takeBreak(int startTime, int duration);
+    bool isOnBreak(int currentTime);
     
-    // دالة بديلة: لو عايزين نستخدم الـ speed مباشرة
-    void startTripWithFixedDuration(int currentTime, int tripID) {
-        startTask(currentTime, speed);
-    }
+    // Getters
+    int getDriverID();
+    string getName();
+    bool getAvailability();
+    int getCurrentTripID();
+    
+    // Display
+    void print(int currentTime = -1);
 };
+
+#endif
+
+// =================== Driver المتقدّم (وا
